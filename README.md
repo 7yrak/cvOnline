@@ -17,7 +17,7 @@ Para desarrollo sin Docker se requiere Node.js 22.13 o superior.
 ```bash
 git clone https://github.com/7yrak/cvOnline.git
 cd cvOnline
-cp .env.example .env
+cp .env.example .env   # define SITE_URL con tu dominio público
 docker compose up -d --build
 ```
 
@@ -28,6 +28,10 @@ http://IP_DEL_SERVIDOR:3080
 ```
 
 Para usar otro puerto, modifica `CV_ONLINE_PORT` en `.env` antes de levantar el contenedor.
+
+## Configuración: `SITE_URL`
+
+`SITE_URL` (ej. `https://cv.midominio.cl`) es **obligatoria para compilar en producción**: alimenta canonical, Open Graph, sitemap, robots y JSON-LD. La página es estática, así que se lee en build time; si cambias el dominio, hay que recompilar. En Jenkins se toma de la variable global `CV_SITE_URL`.
 
 ## Operación
 

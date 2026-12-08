@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    environment {
+        // URL pública del sitio. Definirla como variable global de Jenkins o reemplazar aquí.
+        SITE_URL = "${env.CV_SITE_URL}"
+    }
+
     stages {
         stage('Limpiar workspace') {
             steps {

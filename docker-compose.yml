@@ -5,6 +5,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        SITE_URL: ${SITE_URL:?Define SITE_URL en .env}
     container_name: cv-online
     restart: unless-stopped
     environment:
