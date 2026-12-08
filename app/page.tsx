@@ -1,3 +1,5 @@
+import { SITE_URL } from "../lib/site";
+
 const leadershipAreas = [
   {
     index: "01",
@@ -106,10 +108,30 @@ const stackGroups = [
 
 const clients = ["Santander", "BICE", "Entel", "Consumer", "Banbif", "JP Morgan", "Banco Popular Dominicano", "Transbank"];
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Sergio Fica Troncoso",
+  jobTitle: "Líder Técnico",
+  description:
+    "Ingeniero de Ejecución en Informática y Líder Técnico con más de 13 años de experiencia en software, integración y delivery para banca y medios de pago.",
+  url: SITE_URL,
+  image: `${SITE_URL}/og.jpg`,
+  sameAs: ["https://www.linkedin.com/in/sergiofica"],
+  worksFor: { "@type": "Organization", name: "Evertec" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Pontificia Universidad Católica de Valparaíso" },
+  address: { "@type": "PostalAddress", addressLocality: "Valparaíso", addressCountry: "CL" },
+  knowsAbout: ["Java", "Spring Boot", "Angular", "Arquitectura de software", "Integración de sistemas", "Kafka", "PostgreSQL", "Oracle", "Docker", "Jenkins"],
+};
+
 export default function Home() {
   return (
-    <main>
-      <a className="skip-link" href="#perfil">Saltar al contenido</a>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
+      />
+      <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="Sergio Fica, volver al inicio">
           <span className="brand-mark" aria-hidden="true">SF</span>
@@ -127,10 +149,11 @@ export default function Home() {
         <a className="header-cta" href="mailto:sergiofica@gmail.com">Conversemos <span aria-hidden="true">↗</span></a>
       </header>
 
+      <main id="contenido">
       <section className="hero" id="inicio">
         <div className="hero-copy">
           <p className="eyebrow">Ingeniero informático · Líder técnico</p>
-          <h1>Sergio Fica<span>Troncoso.</span></h1>
+          <h1>Sergio Fica <span>Troncoso.</span></h1>
           <p className="hero-role">Tech Lead <span aria-hidden="true">/</span> Integración & delivery</p>
           <p className="hero-lead">
             Más de 13 años de experiencia en software, banca y medios de pago. Liderazgo de equipos y coordinación técnica para llevar soluciones desde su definición hasta producción.
@@ -284,6 +307,7 @@ export default function Home() {
           <p>Curauma, Valparaíso · Modalidad híbrida en Santiago: 1 día presencial por semana</p>
         </div>
       </section>
+      </main>
 
       <footer>
         <a className="brand" href="#inicio" aria-label="Sergio Fica, volver al inicio">
@@ -293,6 +317,6 @@ export default function Home() {
         <p>Arquitectura · Equipos · Producción</p>
         <a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
       </footer>
-    </main>
+    </>
   );
 }
