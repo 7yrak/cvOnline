@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     environment {
-        // URL pública del sitio. Definirla como variable global de Jenkins o reemplazar aquí.
-        SITE_URL = "${env.CV_SITE_URL}"
+        // URL pública del sitio (Tailscale). Se usa en build time para canonical, OG, sitemap y JSON-LD.
+        SITE_URL = 'https://7yrak-server.tail390d34.ts.net'
     }
 
     stages {
