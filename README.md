@@ -31,7 +31,7 @@ Para usar otro puerto, modifica `CV_ONLINE_PORT` en `.env` antes de levantar el 
 
 ## Configuración: `SITE_URL`
 
-`SITE_URL` (ej. `https://cv.midominio.cl`) es **obligatoria para compilar en producción**: alimenta canonical, Open Graph, sitemap, robots y JSON-LD. La página es estática, así que se lee en build time; si cambias el dominio, hay que recompilar. En Jenkins se toma de la variable global `CV_SITE_URL`.
+`SITE_URL` (ej. `https://cv.midominio.cl`) es **obligatoria para compilar en producción**: alimenta canonical, Open Graph, sitemap, robots y JSON-LD. La página es estática, así que se lee en build time; si cambias el dominio, hay que recompilar. En Jenkins está fijada en el bloque `environment` del `Jenkinsfile` (`https://7yrak-server.tail390d34.ts.net`).
 
 ## Operación
 
