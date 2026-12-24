@@ -33,9 +33,10 @@ const experience = [
     points: [
       "Coordinación de equipos de hasta 10 personas y articulación entre Desarrollo, Arquitectura, Infraestructura, DBA, Seguridad, Redes, Operaciones y Producción.",
       "Gestión integral de estimaciones, capacity, planes de trabajo, dependencias, riesgos, hitos y fechas de entrega.",
+      "Revisión de desarrollos backend y frontend, integraciones con medios de pago, conciliaciones y pruebas de integración y certificación.",
       "Habilitación de ambientes DEV, UAT y PROD; liderazgo de instalaciones, migraciones, rollback y procesos CMDB / CAP / CAB.",
     ],
-    stack: "Java · Spring Boot · Angular · Oracle · PostgreSQL · Kafka · Docker · Jenkins · Linux",
+    stack: "Java · Spring Boot · Spring Batch · Angular · Oracle · PostgreSQL · Kafka · Docker · Jenkins · Linux",
     featured: true,
   },
   {
@@ -87,6 +88,52 @@ const experience = [
   },
 ];
 
+const aiPractices = [
+  {
+    index: "01",
+    title: "Codex",
+    description: "Implementación de funcionalidades, correcciones, pruebas y revisión de código.",
+  },
+  {
+    index: "02",
+    title: "Claude y Claude Code",
+    description: "Análisis técnico, arquitectura, implementación y revisión independiente de cambios.",
+  },
+  {
+    index: "03",
+    title: "Varios agentes",
+    description: "Reparto de tareas entre Codex y Claude, con ramas separadas y revisiones cruzadas antes de integrar.",
+  },
+  {
+    index: "04",
+    title: "Criterio de uso",
+    description: "Modelo y nivel de razonamiento elegidos según la dificultad, el riesgo y el costo de cada tarea.",
+  },
+];
+
+const ownProjects = [
+  {
+    title: "Ecosistema de aplicaciones propias",
+    description: "Aplicaciones web de gestión con autenticación común, integración continua y despliegue automatizado.",
+    stack: "Java · Spring Boot · Angular · PostgreSQL · Jenkins",
+  },
+  {
+    title: "Artemisa",
+    description: "Asistente personal de IA con voz, memoria y herramientas controladas, que funciona con modelos locales en mi propio equipo.",
+    stack: "Spring Boot · Angular · PostgreSQL / pgvector · Modelos locales",
+  },
+  {
+    title: "Sentinel",
+    description: "Monitoreo de servidores con panel, historial, reportes y alertas.",
+    stack: "Linux · SQLite · systemd",
+  },
+  {
+    title: "Augur",
+    description: "Estimador de proyectos TI con desglose por etapa, criterios versionados y exportación.",
+    stack: "Estimación TI · CSV / JSON · Jenkins",
+  },
+];
+
 const stackGroups = [
   {
     title: "Backend",
@@ -103,6 +150,10 @@ const stackGroups = [
   {
     title: "Plataformas & delivery",
     items: ["Linux", "Docker", "Jenkins", "Git", "Nexus", "Maven", "Tomcat", "AWS"],
+  },
+  {
+    title: "Inteligencia artificial",
+    items: ["Codex", "Claude", "Claude Code", "Modelos locales", "pgvector"],
   },
 ];
 
@@ -121,7 +172,7 @@ const personJsonLd = {
   worksFor: { "@type": "Organization", name: "Evertec" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Pontificia Universidad Católica de Valparaíso" },
   address: { "@type": "PostalAddress", addressLocality: "Valparaíso", addressCountry: "CL" },
-  knowsAbout: ["Java", "Spring Boot", "Angular", "Arquitectura de software", "Integración de sistemas", "Kafka", "PostgreSQL", "Oracle", "Docker", "Jenkins"],
+  knowsAbout: ["Java", "Spring Boot", "Angular", "Arquitectura de software", "Integración de sistemas", "Kafka", "PostgreSQL", "Oracle", "Docker", "Jenkins", "Desarrollo asistido por IA"],
 };
 
 export default function Home() {
@@ -143,6 +194,8 @@ export default function Home() {
         <nav className="main-nav" aria-label="Navegación principal">
           <a href="#perfil">Perfil</a>
           <a href="#experiencia">Experiencia</a>
+          <a href="#ia">IA</a>
+          <a href="#proyectos">Proyectos</a>
           <a href="#stack">Tecnologías</a>
           <a href="#contacto">Contacto</a>
         </nav>
@@ -171,6 +224,7 @@ export default function Home() {
           <dl>
             <div><dt>Actualmente</dt><dd>Líder Técnico en Evertec</dd></div>
             <div><dt>Ubicación</dt><dd>Curauma, Valparaíso · Chile</dd></div>
+            <div><dt>Modalidad</dt><dd>Remoto, con opción de un día a la semana en oficina</dd></div>
             <div><dt>Especialidad</dt><dd>Banca & medios de pago</dd></div>
           </dl>
           <a href="https://www.linkedin.com/in/sergiofica" target="_blank" rel="noreferrer">Ver perfil en LinkedIn <span aria-hidden="true">↗</span></a>
@@ -196,6 +250,9 @@ export default function Home() {
             </p>
             <p>
               Mi fortaleza está en moverme entre la profundidad técnica y la coordinación ejecutiva: entiendo el detalle de una integración, pero también sus dependencias, riesgos, fechas, ambientes y consecuencias en producción.
+            </p>
+            <p>
+              En mis proyectos propios desarrollo con Codex y Claude, siempre con revisión humana y pruebas antes de integrar cada cambio.
             </p>
           </div>
         </div>
@@ -250,8 +307,44 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="ai section-shell" id="ia">
+        <div className="section-kicker"><span>03</span> Inteligencia artificial</div>
+        <div className="section-heading-row">
+          <h2 className="section-title">IA aplicada<br /><em>al desarrollo.</em></h2>
+          <p>
+            Uso avanzado de asistentes de código en proyectos propios, de punta a punta: análisis, diseño, implementación, pruebas y revisión.
+          </p>
+        </div>
+        <div className="leadership-cards">
+          {aiPractices.map((practice) => (
+            <article key={practice.title}>
+              <span>{practice.index}</span>
+              <h3>{practice.title}</h3>
+              <p>{practice.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="projects section-shell" id="proyectos">
+        <div className="section-kicker"><span>04</span> Proyectos personales</div>
+        <div className="section-heading-row">
+          <h2 className="section-title">Lo que construyo<br /><em>por mi cuenta.</em></h2>
+          <p>Proyectos propios en desarrollo, donde diseño, programo y opero la solución completa.</p>
+        </div>
+        <div className="project-grid">
+          {ownProjects.map((project) => (
+            <article key={project.title}>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <p className="job-stack">{project.stack}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="stack section-shell" id="stack">
-        <div className="section-kicker"><span>03</span> Tecnologías y formación</div>
+        <div className="section-kicker"><span>05</span> Tecnologías y formación</div>
         <div className="stack-layout">
           <div className="stack-intro">
             <h2 className="section-title">Tecnologías &<br /><em>formación.</em></h2>
@@ -280,7 +373,7 @@ export default function Home() {
       </section>
 
       <section className="recognition section-shell">
-        <div className="recognition-index">04</div>
+        <div className="recognition-index">06</div>
         <div>
           <span>Reconocimiento</span>
           <h2>Innovación aplicada a la educación.</h2>
@@ -293,7 +386,7 @@ export default function Home() {
       <section className="contact" id="contacto">
         
         <div className="contact-copy">
-          <div className="section-kicker"><span>05</span> Contacto</div>
+          <div className="section-kicker"><span>07</span> Contacto</div>
           <h2>Hablemos de tu<br /><em>próximo proyecto.</em></h2>
           <p>Conversemos sobre arquitectura, integración, delivery o liderazgo de equipos para servicios críticos.</p>
         </div>
@@ -304,7 +397,7 @@ export default function Home() {
             <a href="/sergio-fica-cv-2026.pdf" download>Descargar PDF <span aria-hidden="true">↓</span></a>
           </div>
           <a className="contact-phone" href="tel:+56968615626">+56 9 6861 5626</a>
-          <p>Curauma, Valparaíso · Modalidad híbrida en Santiago: 1 día presencial por semana</p>
+          <p>Curauma, Valparaíso · Trabajo remoto, con opción de ir un día a la semana a la oficina</p>
         </div>
       </section>
       </main>
