@@ -395,6 +395,7 @@ export default function Home() {
           <div>
             <a href="https://www.linkedin.com/in/sergiofica" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a href="/sergio-fica-cv-2026.pdf" download>Descargar PDF <span aria-hidden="true">↓</span></a>
+            <a href="/sergio-fica-cv-2026.docx" download>Descargar Word <span aria-hidden="true">↓</span></a>
           </div>
           <a className="contact-phone" href="tel:+56968615626">+56 9 6861 5626</a>
           <p>Curauma, Valparaíso · Trabajo remoto, con opción de ir un día a la semana a la oficina</p>
