@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- Contenido: secciones de inteligencia artificial (Codex y Claude) y proyectos personales; experiencia en Evertec complementada.
+- Modalidad: remoto, con opción de un día a la semana en oficina, en el sitio y en el CV descargable (PDF y DOCX).
 - Seguridad: Next.js 16.3.2 → 16.5.1 (corrige CVE críticas) y `npm audit fix` de dependencias transitivas; `npm audit --omit=dev` queda en 0.
 - Dependabot semanal (npm) y mensual (Docker, Actions).
 - La home pasa de dinámica a estática: se elimina `headers()` y la URL base sale de la variable obligatoria `SITE_URL`.
