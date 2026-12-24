@@ -1,4 +1,5 @@
 import { SITE_URL } from "../lib/site";
+import MainNavigation from "./main-navigation";
 
 const leadershipAreas = [
   {
@@ -191,14 +192,7 @@ export default function Home() {
             <small>Líder Técnico</small>
           </span>
         </a>
-        <nav className="main-nav" aria-label="Navegación principal">
-          <a href="#perfil">Perfil</a>
-          <a href="#experiencia">Experiencia</a>
-          <a href="#ia">IA</a>
-          <a href="#proyectos">Proyectos</a>
-          <a href="#stack">Tecnologías</a>
-          <a href="#contacto">Contacto</a>
-        </nav>
+        <MainNavigation />
         <a className="header-cta" href="mailto:sergiofica@gmail.com">Conversemos <span aria-hidden="true">↗</span></a>
       </header>
 
