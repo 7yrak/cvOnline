@@ -16,3 +16,19 @@
 @media(max-width:380px){.header-cta{font-size:.7rem}.brand strong{font-size:.75rem}.hero-actions{flex-direction:column}.button{justify-content:space-between}.leadership-cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.site-header,.hero-actions,.skip-link,footer{display:none}html,body{background:white;color:#302024}.hero,.section-shell,.contact{padding:1.5rem 0;max-width:none}.hero{gap:2rem}.hero h1{font-size:3rem}.professional-card{padding:1rem}.card-monogram{display:none}.metrics{max-width:none}.contact{background:white;color:#302024}.contact em,.contact .section-kicker,.contact-copy>p,.contact-actions>p{color:#56454a}.job,.education-card,.stack-groups article,.recognition,.project-grid article{break-inside:avoid}.experience{background:white}.section-title{font-size:2rem}.clients{padding:1rem 0}.contact a{color:#302024}}
+
+/* Mobile navigation: desktop and print keep the original header. */
+.nav-toggle{display:none}
+@media(max-width:860px){
+ .site-header{gap:.65rem}
+ .nav-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.4rem .55rem;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:.8rem;white-space:nowrap;cursor:pointer}
+ .nav-toggle-icon{font-size:1.15rem;line-height:1;color:var(--accent)}
+ .nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+ .main-nav.is-open{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;padding:.5rem var(--page-x);background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 6px 12px #30202418;max-height:calc(100dvh - 90px);overflow-y:auto}
+ .main-nav.is-open a{display:flex;align-items:center;min-height:44px;padding:.6rem .25rem;border-bottom:1px solid var(--line)}
+ .main-nav.is-open a:last-child{border-bottom:0}
+ .main-nav.is-open a:focus-visible{outline-offset:0}
+ .site-header .brand{min-width:0;flex-shrink:1}
+ .header-cta{white-space:nowrap}
+}
+@media(max-width:380px){.site-header{gap:.35rem}.site-header .brand{gap:.4rem}.site-header .brand-mark{padding-right:.4rem}.header-cta span{margin-left:.25rem}}
