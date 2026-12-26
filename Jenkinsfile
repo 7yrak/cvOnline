@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     environment {
-        // URL pública del sitio (Tailscale). Se usa en build time para canonical, OG, sitemap y JSON-LD.
-        SITE_URL = 'https://7yrak-server.tail390d34.ts.net'
+        // URL pública del sitio. Se usa en build time para canonical, OG, sitemap y JSON-LD.
+        SITE_URL = 'https://cv.tyrak.cl'
     }
 
     stages {
